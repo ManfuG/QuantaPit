@@ -29,7 +29,7 @@ Android opens with the portfolio's orbital/botanical scene, branded **QuantaPit*
 
 Portrait game screens use compact layouts for prompts, timers, market data and actions. Long interview answers and round history can scroll within their content areas. Short landscape windows and enlarged accessibility text retain scrolling rather than clipping essential information. The hosted website keeps its existing layout.
 
-Numeric game answers open a numeric keyboard on Android; Quick Math and Sequences retain signed-number entry. Home refers to app storage and includes a Guide card directly below Statistics.
+Numeric game answers open a numeric keyboard on Android; Quick Math and Sequences retain signed-number entry. Home refers to app storage and includes Guide after Statistics.
 
 Completed sessions remain in app-private IndexedDB, separate from the website. In **Statistics**, Export sessions uses Android's system save picker; Import sessions accepts the same JSON backups as the web app and adds sessions without replacing existing history. Choose local storage for offline backups. Android cloud backup/device transfer is disabled; uninstalling the app or clearing its storage deletes its local history. Install same-key updates over the existing app to preserve it.
 
@@ -91,6 +91,8 @@ The redesign covers navigation, catalogues, every game's setup/live/results scre
 The home illustration is decorative and has no labels. Each moving body uses SVG `animateMotion` referencing the same path drawn as its orbit, inside the same rotation group; differing periods do not change the trajectory. No JavaScript animation loop is needed. Reduced-motion preferences replace motion with distinct stationary positions on those same tracks. The home links to Statistics for export/import of completed game sessions.
 
 The interface has a **110% base scale** using CSS `zoom: 1.1`: browser zoom remains user-controlled, while the previous 110% presentation becomes the new default at browser 100%. Responsive breakpoints are scaled to match, so mobile controls continue to reflow rather than being cropped.
+
+The web header links back to [PitVerse](https://giacomo-manfucci.pages.dev/pitverse/). Home uses five equal desktop columns, keeping Guide on the same row as the other practice cards; smaller screens retain responsive stacking. Integrated production build and browser checks passed at 320/390/980/1280px without horizontal overflow. No Android release or stored-session migration accompanies this website update.
 
 Refinement verification: a successful TypeScript/Vite production build and real Chromium sessions completing all ten games plus interview practice at 320px, including all five Hidden Spread roles. Statistics survived a reload. Home layouts were checked at 320, 390, 528, 768, 880, 980, 1280, 1440, and 1920px; Hard live screens were checked at 320 and 1440px, with no horizontal page overflow or clipped controls in those scenarios. Orbit positions changed over time and stayed fixed with reduced motion. The mobile FoldSight net uses its natural height so all faces remain separate from the answer cubes.
 

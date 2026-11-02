@@ -81,6 +81,7 @@ function Layout() {
       <NavLink className="brand" to="/" aria-label="QuantaPit home">QuantaPit<span className="brand-dot" aria-hidden="true">.</span></NavLink>
       <nav aria-label="Main navigation">
         {navItems.map(([label, path]) => <NavLink key={path} to={path} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>{label}</NavLink>)}
+        {!document.documentElement.classList.contains('android') && <a className="nav-link" href="https://giacomo-manfucci.pages.dev/pitverse/">← PitVerse</a>}
       </nav>
     </header>
     <main id="main-content" tabIndex={-1}><Outlet /></main>
