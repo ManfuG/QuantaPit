@@ -76,7 +76,7 @@ function SideGarden({ side }: { side: 'left' | 'right' }) {
 function Layout() {
   return <>
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <div className="page-ornaments" aria-hidden="true"><SideGarden side="left" /><SideGarden side="right" /></div>
+    {import.meta.env.MODE !== 'website' && <div className="page-ornaments" aria-hidden="true"><SideGarden side="left" /><SideGarden side="right" /></div>}
     <header className="site-header">
       <NavLink className="brand" to="/" aria-label="QuantaPit home">QuantaPit<span className="brand-dot" aria-hidden="true">.</span></NavLink>
       <nav aria-label="Main navigation">
@@ -95,8 +95,9 @@ function Layout() {
 }
 
 function Home() {
-  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [reducedMotion, setReducedMotion] = useState(() => import.meta.env.MODE !== 'website' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
+    if (import.meta.env.MODE === 'website') return
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     const update = () => setReducedMotion(preference.matches)
     update()
@@ -111,7 +112,7 @@ function Home() {
         <p className="intro">QuantaPit is a focused space to sharpen the logic, mathematics and reasoning skills used in trading interviews.</p>
         <p className="hero-note">No account needed. Your practice history stays in this {document.documentElement.classList.contains('android') ? 'app' : 'browser'}. Export and import completed game sessions in <NavLink to="/statistics">Statistics</NavLink> to back up your history or move it to another device.</p>
       </div>
-      <svg className="practice-orbit" viewBox="0 0 440 400" fill="none" aria-hidden="true" focusable="false">
+      {import.meta.env.MODE !== 'website' && <svg className="practice-orbit" viewBox="0 0 440 400" fill="none" aria-hidden="true" focusable="false">
         <circle className="orbit-line orbit-guide" cx="220" cy="192" r="148" strokeDasharray="2 9" />
         <g transform="rotate(-32 220 192)">
           <path id="orbit-outer" className="orbit-line" d="M404 192a184 76 0 1 0-368 0a184 76 0 1 0 368 0" />
@@ -140,7 +141,7 @@ function Home() {
         <circle className="orbit-core" cx="220" cy="192" r="47" />
         <path className="orbit-eclipse" d="M220 145a47 47 0 1 0 0 94c-27-21-27-73 0-94Z" />
         <circle className="orbit-line" cx="220" cy="192" r="56" />
-      </svg>
+      </svg>}
     </div>
     <div className="card-grid">
       {practiceItems.map(([label, path, description], index) => <NavLink className="feature-card" to={path} key={path}>

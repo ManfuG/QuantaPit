@@ -19,7 +19,7 @@ Current release: **[1.0.3](https://github.com/ManfuG/QuantaPit/releases/tag/v1.0
 
 **[Watch or download the desktop demo (MP4, 46 seconds, no audio)](https://github.com/ManfuG/QuantaPit/raw/refs/heads/main/assets/quantapit-demo.mp4)**
 
-The existing production-build recording remains representative of the web app: Home and game catalogues, a correct Quick Math answer, a profitable Venue Gap trade, an interview answer, and saved-session charts/details at 1440×1000. It predates the Android packaging and latest icon/tooling updates; it does not demonstrate Android-specific entry, keyboards or file pickers.
+The production-build recording documents the earlier interface and existing flows: Home and game catalogues, a correct Quick Math answer, a profitable Venue Gap trade, an interview answer, and saved-session charts/details at 1440×1000. It predates the website-only visual refresh, Android packaging and latest icon/tooling updates; it does not demonstrate Android-specific entry, keyboards or file pickers.
 
 ## Android
 
@@ -27,7 +27,7 @@ Install the APK on Android **8.0+** with Android System WebView **119+**. Androi
 
 Android opens with the portfolio's orbital/botanical scene, branded **QuantaPit** in the app's plum, peach and sage palette. Swipe up or activate the arrow to enter Home. The opening appears once per app document, not on ordinary background/resume; motion respects reduced-motion settings and pauses in the background.
 
-Portrait game screens use compact layouts for prompts, timers, market data and actions. Long interview answers and round history can scroll within their content areas. Short landscape windows and enlarged accessibility text retain scrolling rather than clipping essential information. The hosted website keeps its existing layout.
+Portrait game screens use compact layouts for prompts, timers, market data and actions. Long interview answers and round history can scroll within their content areas. Short landscape windows and enlarged accessibility text retain scrolling rather than clipping essential information. The hosted website has its own browser-only theme.
 
 Numeric game answers open a numeric keyboard on Android; Quick Math and Sequences retain signed-number entry. Home refers to app storage and includes Guide after Statistics.
 
@@ -84,17 +84,19 @@ Historical [Android 1.0.2 release](https://github.com/ManfuG/QuantaPit/releases/
 
 ## Design continuity
 
-QuantaPit continues the visual language of `giacomo-portfolio` with its own palette: a dark plum canvas (`#24182f`), warm ivory text (`#fff1dd`), peach actions (`#f4b183`), sage accents (`#a5cdb0`), lavender details, and rounded panels. Botanical engravings, contour lines, and small celestial details enrich the page edges without intercepting input; they are quieter during games. Syne headings are self-hosted; reading text uses HanPit's system sans-serif stack, while arithmetic, quotes, clocks, and performance data retain monospaced numerals. No external font service is used.
+The hosted website follows the portfolio and PitVerse visual language with its own copper/clay palette: warm paper (`#f3e9e1`), dark ink (`#382b25`), copper actions (`#80452b`) and a dark brown navigation bar. Syne headings, system reading text, flat controls and ruled navigation replace decorative panels and botanical chrome. Arithmetic, quotes, clocks and performance data retain monospaced numerals. No new font or runtime dependency is added.
 
 The redesign covers navigation, catalogues, every game's setup/live/results screens, interview practice, statistics, and local-history transfer. Existing routes, rules, timers, configurable limits, scoring, and IndexedDB records are unchanged. Positive and negative feedback stay visually distinct; keyboard focus, disabled states, and reduced-motion preferences are supported.
 
-The home illustration is decorative and has no labels. Each moving body uses SVG `animateMotion` referencing the same path drawn as its orbit, inside the same rotation group; differing periods do not change the trajectory. No JavaScript animation loop is needed. Reduced-motion preferences replace motion with distinct stationary positions on those same tracks. The home links to Statistics for export/import of completed game sessions.
+The website homepage has no orbital illustration. Vite's explicit `website` mode removes that artwork and its motion listener; Android and ordinary production builds retain the existing plum/peach/sage interface, orbital entry and Home illustration. The portfolio selects website mode for development and publication; preview it independently with `npm run dev -- --mode website`. Existing routes, game rules, timers, scoring and stored sessions are unchanged; no APK or release tag changes.
 
-The interface has a **110% base scale** using CSS `zoom: 1.1`: browser zoom remains user-controlled, while the previous 110% presentation becomes the new default at browser 100%. Responsive breakpoints are scaled to match, so mobile controls continue to reflow rather than being cropped.
+The website uses the standard 100% interface scale and leaves browser zoom user-controlled. Android and ordinary production builds retain their existing 110% base scale.
 
-The web header links back to [PitVerse](https://giacomo-manfucci.pages.dev/pitverse/). Home uses five equal desktop columns, keeping Guide on the same row as the other practice cards; smaller screens retain responsive stacking. Integrated production build and browser checks passed at 320/390/980/1280px without horizontal overflow. No Android release or stored-session migration accompanies this website update.
+The web header retains its [PitVerse](https://giacomo-manfucci.pages.dev/pitverse/) return link. Home presents the same five destinations as full-width ruled links rather than equal cards, with responsive stacking on narrow screens.
 
-Refinement verification: a successful TypeScript/Vite production build and real Chromium sessions completing all ten games plus interview practice at 320px, including all five Hidden Spread roles. Statistics survived a reload. Home layouts were checked at 320, 390, 528, 768, 880, 980, 1280, 1440, and 1920px; Hard live screens were checked at 320 and 1440px, with no horizontal page overflow or clipped controls in those scenarios. Orbit positions changed over time and stayed fixed with reduced motion. The mobile FoldSight net uses its natural height so all faces remain separate from the answer cubes.
+Website refresh verification: TypeScript/Vite builds and the combined 12,580-file publication audit passed. Seventeen routes were checked at 320/390/768/1440px; all ten live games were checked at 320/1440px without horizontal overflow or clipped controls. One real Quick Math session completed with 100% accuracy, remained in Statistics after reload, and exposed its session details; interview answer reveal also worked. Keyboard focus, reduced motion and forced-color selection outlines were checked. FoldSight retains six distinct color identities with darker website-only strokes for the paper canvas. The ordinary production build's fourteen output files matched their pre-change SHA-256 hashes exactly. These are scoped website checks, not a new full test-suite or Android campaign.
+
+Historical verification of the preceding interface: TypeScript/Vite production build and real Chromium sessions completing all ten games plus interview practice at 320px, including all five Hidden Spread roles. Statistics survived a reload. Home layouts were checked at 320, 390, 528, 768, 880, 980, 1280, 1440 and 1920px; Hard live screens at 320 and 1440px had no horizontal page overflow or clipped controls. The mobile FoldSight net uses its natural height so all faces remain separate from the answer cubes.
 
 Bundled Syne and Fraunces fonts are licensed under the SIL Open Font License 1.1; their copyright notices and full licenses are included in [`public/fonts/Syne-OFL.txt`](./public/fonts/Syne-OFL.txt) and [`public/fonts/Fraunces-OFL.txt`](./public/fonts/Fraunces-OFL.txt).
 

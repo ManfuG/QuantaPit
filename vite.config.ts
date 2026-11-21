@@ -57,4 +57,18 @@ function cloudflarePagesRoutes() {
   } satisfies Plugin
 }
 
-export default defineConfig({ plugins: [react(), cloudflarePagesRoutes()] })
+export default defineConfig(({ mode }) => ({
+  plugins: [
+    react(),
+    cloudflarePagesRoutes(),
+    ...(mode === 'website' ? [{
+      name: 'quantapit-website-theme',
+      transformIndexHtml: {
+        order: 'pre' as const,
+        handler: (html: string) => html
+          .replace('content="#24182f"', 'content="#38271f"')
+          .replace('</head>', '<link rel="stylesheet" href="/src/web.css" />\n</head>'),
+      },
+    }] : []),
+  ],
+}))
