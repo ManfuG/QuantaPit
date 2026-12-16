@@ -11,7 +11,7 @@ QuantaPit is a local-first Android and browser app for quantitative reasoning, m
 
 [Try the web demo](https://giacomo-manfucci.pages.dev/projects/quantapit/) · [Latest release and checksums](https://github.com/ManfuG/QuantaPit/releases/latest)
 
-Current release: **[1.0.3](https://github.com/ManfuG/QuantaPit/releases/tag/v1.0.3)** (Android version code 4), with orbital launcher icons and development-tool security fixes. Ten games, interview questions, local statistics and JSON backup transfer are available; there is no account or cloud synchronization. Android bundles offline startup assets; the website needs network access to load initially.
+Current release: **[1.0.3](https://github.com/ManfuG/QuantaPit/releases/tag/v1.0.3)** (Android version code 4). This APK retains the orbital icon. The website and Android source use the new [Q framing a market skyline](public/favicon.svg). Ten games, interview questions, local statistics and JSON backup transfer are available; there is no account or cloud synchronization. Android bundles offline startup assets; the website needs network access to load initially.
 
 ## Demo
 

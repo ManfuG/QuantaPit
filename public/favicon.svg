@@ -1,7 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#24182f"/>
-  <path d="M3 32a29 13 0 1 1 58 0 29 13 0 1 1-58 0" transform="rotate(-24 32 32)" fill="none" stroke="#a5cdb0" stroke-width="1.4"/>
-  <circle cx="30" cy="30" r="17" fill="none" stroke="#fff1dd" stroke-width="5"/>
-  <path d="m39 39 12 12" stroke="#f4b183" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="30" cy="30" r="5" fill="#a5cdb0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <clipPath id="disc"><circle cx="48" cy="48" r="47"/></clipPath>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x2="0" y2="62">
+      <stop stop-color="#181735"/><stop offset=".58" stop-color="#5e428e"/><stop offset="1" stop-color="#fa8896"/>
+    </linearGradient>
+    <linearGradient id="gate" gradientUnits="userSpaceOnUse" y1="13" x2="0" y2="73">
+      <stop stop-color="#fff5ea"/><stop offset="1" stop-color="#bc9ef9"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#disc)">
+    <path fill="url(#sky)" d="M0 0H96V96H0Z"/>
+    <path fill="#f6dfef" d="M76 12l1 5 5 1-5 1-1 5-1-5-5-1 5-1ZM12 36h2v2h-2ZM40 6h1v1h-1ZM85 29h1.5v1.5H85ZM29 38h1.5v1.5H29ZM60 10h1v1h-1Z"/>
+    <path fill="#c79ce9" d="M5 33 33 4 8 33ZM52 29 66 14 54 29ZM80 42 96 23 82 42Z"/>
+    <circle cx="39" cy="37" r="9.5" fill="#ffc181"/>
+    <path fill="#ffedb9" d="M30 35a9.5 9.5 0 0 1 18 0ZM30 37h18v1H30Z"/>
+    <path fill="#a75991" d="M0 48 11 43 23 53 33 44 44 50 56 41 67 46 83 34 96 46V66H0Z"/>
+    <path fill="#33245d" d="M0 40 16 58 24 53 32 59H66L83 49 87 51 96 42V96H0Z"/>
+    <path fill="#1c1837" d="M0 63H96V96H0ZM21 64V54h5v-6h6v16ZM34 64V42h7v22ZM43 64V48h6v16ZM51 64V33h8v31ZM61 64V40h6v24Z"/>
+    <path fill="#bb95f4" d="M26 48h6l-4 2v10h-2ZM34 42h7l-4 2v16h-3ZM43 48h6l-4 2v9h-2ZM51 33h8l-5 3v23h-3ZM61 40h6l-4 2v17h-2Z"/>
+    <path fill="#ffe0ac" d="M38 47h2v1h-2ZM38 51h2v1h-2ZM38 55h2v1h-2ZM55 38h2v1h-2ZM55 41h2v1h-2ZM55 44h2v1h-2ZM55 47h2v1h-2ZM54 28h1v5h-1ZM37 39h1v3h-1Z"/>
+    <path fill="none" stroke="#916cc9" stroke-width=".9" d="M0 65H96M0 70H96M0 78H96M0 91H96M48 62V96M48 62 22 96M48 62 0 87M48 62 0 72M48 62 74 96M48 62 96 87M48 62 96 72"/>
+    <circle cx="45" cy="43" r="26" fill="none" stroke="#241a45" stroke-width="14"/>
+    <circle cx="45" cy="43" r="25.5" fill="none" stroke="#7961bb" stroke-width="11"/>
+    <circle cx="45" cy="42" r="26.5" fill="none" stroke="url(#gate)" stroke-width="9"/>
+    <path fill="none" stroke="#fff3d4" stroke-width="1.4" d="M14 42a31 31 0 0 1 59-13M67 42a22 22 0 0 1-22 22"/>
+    <path fill="none" stroke="#7255aa" stroke-width="1" d="M17 42a28 28 0 0 0 20 27M45 13v6M49 13v3M53 14l-1 3M57 15l-1 3M71 45h4M70 49l4 1M69 53l4 2"/>
+    <path fill="#20193e" d="M43 50H58L94 78 78 93Z"/>
+    <path fill="#fd856c" d="M48 52H57L92 80 80 89Z"/>
+    <path fill="#ffe3ad" d="M48 52H57L92 80 88 83ZM56 59l26 28-4 3Z"/>
+  </g>
+  <circle cx="48" cy="48" r="47" fill="none" stroke="#c2aceb" stroke-width="1.5"/>
 </svg>
