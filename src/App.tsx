@@ -96,18 +96,17 @@ function Layout() {
       </nav>
     </header>
     <main id="main-content" tabIndex={-1}>{import.meta.env.MODE === 'website' ? <WebsiteOutlet /> : <Outlet />}</main>
-    <footer className="site-footer">
+    {import.meta.env.MODE !== 'website' && <footer className="site-footer">
       <NavLink className="brand" to="/" aria-label="QuantaPit home">QuantaPit<span className="brand-dot" aria-hidden="true">.</span></NavLink>
       <p>Focused practice. Session history stored locally on your device.</p>
       {document.documentElement.classList.contains('android') && <a href={`${import.meta.env.BASE_URL}THIRD_PARTY_LICENSES.txt`}>Licenses</a>}
-    </footer>
+    </footer>}
     <StorageNotice />
   </>
 }
 
 function Home() {
   const website = import.meta.env.MODE === 'website'
-  const Heading = website ? 'h2' : 'h1'
   const [reducedMotion, setReducedMotion] = useState(() => !website && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
     if (website) return
@@ -125,16 +124,21 @@ function Home() {
       <span className="arrow" aria-hidden="true">↗</span>
     </NavLink>)}
   </div>
+  const note = <p className="hero-note">{!website && 'No account needed. '}Your practice history stays in this {document.documentElement.classList.contains('android') ? 'app' : 'browser'}. Export and import completed game sessions in <NavLink to="/statistics">Statistics</NavLink> to back up your history or move it to another device.</p>
+  if (website) return <section className="hero page">
+    <h1 className="skyline">QuantaPit</h1>
+    {destinations}
+    {note}
+  </section>
   return <section className="hero page">
-    {website && <><h1 className="skyline">QuantaPit</h1>{destinations}</>}
     <div className="hero-layout">
       <div className="hero-copy">
         <p className="eyebrow">TRADING INTERVIEW TRAINING</p>
-        <Heading>Think clearly.<br /><span>Move precisely.</span></Heading>
+        <h1>Think clearly.<br /><span>Move precisely.</span></h1>
         <p className="intro">QuantaPit is a focused space to sharpen the logic, mathematics and reasoning skills used in trading interviews.</p>
-        <p className="hero-note">No account needed. Your practice history stays in this {document.documentElement.classList.contains('android') ? 'app' : 'browser'}. Export and import completed game sessions in <NavLink to="/statistics">Statistics</NavLink> to back up your history or move it to another device.</p>
+        {note}
       </div>
-      {!website && <svg className="practice-orbit" viewBox="0 0 440 400" fill="none" aria-hidden="true" focusable="false">
+      <svg className="practice-orbit" viewBox="0 0 440 400" fill="none" aria-hidden="true" focusable="false">
         <circle className="orbit-line orbit-guide" cx="220" cy="192" r="148" strokeDasharray="2 9" />
         <g transform="rotate(-32 220 192)">
           <path id="orbit-outer" className="orbit-line" d="M404 192a184 76 0 1 0-368 0a184 76 0 1 0 368 0" />
@@ -163,9 +167,9 @@ function Home() {
         <circle className="orbit-core" cx="220" cy="192" r="47" />
         <path className="orbit-eclipse" d="M220 145a47 47 0 1 0 0 94c-27-21-27-73 0-94Z" />
         <circle className="orbit-line" cx="220" cy="192" r="56" />
-      </svg>}
+      </svg>
     </div>
-    {!website && destinations}
+    {destinations}
   </section>
 }
 
