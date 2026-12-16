@@ -66,7 +66,7 @@ export default defineConfig(({ mode }) => ({
       transformIndexHtml: {
         order: 'pre' as const,
         handler: (html: string) => html
-          .replace('content="#24182f"', 'content="#38271f"')
+          .replace('content="#24182f"', 'content="#100f1d"')
           .replace('</head>', '<link rel="stylesheet" href="/src/web.css" />\n</head>'),
       },
     }] : []),

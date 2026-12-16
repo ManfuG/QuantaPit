@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
-import { NavLink, Outlet, Route, Routes, useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { NavLink, Outlet, Route, Routes, useLocation, useNavigate, useNavigationType, useParams } from 'react-router-dom'
 import { formatNumber, generateQuestion, isCorrect, type Difficulty } from './math'
 import { generateSequenceQuestion, isSequenceAnswerCorrect, parseIntegerAnswer } from './sequences'
 import { generateRadixQuestion, getRadixPrecision, isRadixAnswerCorrect, parseRadixAnswer } from './radix'
@@ -73,6 +73,17 @@ function SideGarden({ side }: { side: 'left' | 'right' }) {
   </svg>
 }
 
+function WebsiteOutlet() {
+  const location = useLocation()
+  const navigation = useNavigationType()
+  useLayoutEffect(() => {
+    if (navigation === 'POP' || location.hash) return
+    window.scrollTo(0, 0)
+    document.getElementById('main-content')!.focus({ preventScroll: true })
+  }, [location, navigation])
+  return <Outlet />
+}
+
 function Layout() {
   return <>
     <a className="skip-link" href="#main-content">Skip to content</a>
@@ -84,7 +95,7 @@ function Layout() {
         {!document.documentElement.classList.contains('android') && <a className="nav-link" href="https://giacomo-manfucci.pages.dev/pitverse/">← PitVerse</a>}
       </nav>
     </header>
-    <main id="main-content" tabIndex={-1}><Outlet /></main>
+    <main id="main-content" tabIndex={-1}>{import.meta.env.MODE === 'website' ? <WebsiteOutlet /> : <Outlet />}</main>
     <footer className="site-footer">
       <NavLink className="brand" to="/" aria-label="QuantaPit home">QuantaPit<span className="brand-dot" aria-hidden="true">.</span></NavLink>
       <p>Focused practice. Session history stored locally on your device.</p>
@@ -95,24 +106,35 @@ function Layout() {
 }
 
 function Home() {
-  const [reducedMotion, setReducedMotion] = useState(() => import.meta.env.MODE !== 'website' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const website = import.meta.env.MODE === 'website'
+  const Heading = website ? 'h2' : 'h1'
+  const [reducedMotion, setReducedMotion] = useState(() => !website && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
-    if (import.meta.env.MODE === 'website') return
+    if (website) return
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     const update = () => setReducedMotion(preference.matches)
     update()
     preference.addEventListener('change', update)
     return () => preference.removeEventListener('change', update)
   }, [])
+  const destinations = <div className="card-grid">
+    {practiceItems.map(([label, path, description], index) => <NavLink className="feature-card" to={path} key={path}>
+      <span className="card-number">0{index + 1}</span>
+      <strong>{label}</strong>
+      {description && <span className="card-description">{description}</span>}
+      <span className="arrow" aria-hidden="true">↗</span>
+    </NavLink>)}
+  </div>
   return <section className="hero page">
+    {website && <><h1 className="skyline">QuantaPit</h1>{destinations}</>}
     <div className="hero-layout">
       <div className="hero-copy">
         <p className="eyebrow">TRADING INTERVIEW TRAINING</p>
-        <h1>Think clearly.<br /><span>Move precisely.</span></h1>
+        <Heading>Think clearly.<br /><span>Move precisely.</span></Heading>
         <p className="intro">QuantaPit is a focused space to sharpen the logic, mathematics and reasoning skills used in trading interviews.</p>
         <p className="hero-note">No account needed. Your practice history stays in this {document.documentElement.classList.contains('android') ? 'app' : 'browser'}. Export and import completed game sessions in <NavLink to="/statistics">Statistics</NavLink> to back up your history or move it to another device.</p>
       </div>
-      {import.meta.env.MODE !== 'website' && <svg className="practice-orbit" viewBox="0 0 440 400" fill="none" aria-hidden="true" focusable="false">
+      {!website && <svg className="practice-orbit" viewBox="0 0 440 400" fill="none" aria-hidden="true" focusable="false">
         <circle className="orbit-line orbit-guide" cx="220" cy="192" r="148" strokeDasharray="2 9" />
         <g transform="rotate(-32 220 192)">
           <path id="orbit-outer" className="orbit-line" d="M404 192a184 76 0 1 0-368 0a184 76 0 1 0 368 0" />
@@ -143,14 +165,7 @@ function Home() {
         <circle className="orbit-line" cx="220" cy="192" r="56" />
       </svg>}
     </div>
-    <div className="card-grid">
-      {practiceItems.map(([label, path, description], index) => <NavLink className="feature-card" to={path} key={path}>
-        <span className="card-number">0{index + 1}</span>
-        <strong>{label}</strong>
-        {description && <span className="card-description">{description}</span>}
-        <span className="arrow" aria-hidden="true">↗</span>
-      </NavLink>)}
-    </div>
+    {!website && destinations}
   </section>
 }
 
